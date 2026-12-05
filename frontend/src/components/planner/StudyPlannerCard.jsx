@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiPlus, FiTrash2, FiEdit2, FiCheck, FiX } from 'react-icons/fi';
+import { FiPlus, FiTrash2, FiEdit2, FiCheck } from 'react-icons/fi';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
 import toast from 'react-hot-toast';
 

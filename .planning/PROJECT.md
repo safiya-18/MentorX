@@ -24,8 +24,8 @@ Remove planning friction for GATE aspirants by turning real study sessions and p
 
 - [x] **STAB-01**: Fix `backend/server.js` forced `json_object` response format so both JSON and plain-text/Markdown AI callers work safely (`Phase 5.16` — verified)
 - [x] **STAB-02**: Review and adjust the 2000-character prompt limit in `backend/server.js`, add `start`/`dev` scripts, and remove redundant `GROQ_API_KEY` from `frontend/.env` (`Phase 5.16` — verified)
-- [ ] **STAB-03**: Commit/verify uncommitted Phase 5.15 Smart Practice Intelligence (`practiceIntelligence.js`, `SmartPracticePanel.jsx`, `PostSessionFeedback.jsx`)
-- [ ] **STAB-04**: Fix frontend ESLint errors (30 errors, 1 warning), Tailwind v4 dark mode (`@custom-variant dark`), and hardcoded Dashboard placeholders (`Safiya`, `14 Days`, `187` days, static subjects)
+- [x] **STAB-03**: Commit/verify uncommitted Phase 5.15 Smart Practice Intelligence (`practiceIntelligence.js`, `SmartPracticePanel.jsx`, `PostSessionFeedback.jsx`) — committed (`d8a541f`) and Jest-tested
+- [x] **STAB-04**: Fix frontend ESLint errors (30 errors, 1 warning), Tailwind v4 dark mode (`@custom-variant dark`), and hardcoded Dashboard placeholders (`Safiya`, `14 Days`, `187` days, static subjects) — (`Phase 5.17` — verified; visual browser check pending)
 - [ ] **AUTH-01**: Reconcile and merge `phase-4-firebase` (Firebase Auth + Firestore sync) with `phase-5.x` data models and protect backend `/api/chat`
 - [ ] **TEST-01**: Add automated tests for backend API and frontend intelligence utilities
 

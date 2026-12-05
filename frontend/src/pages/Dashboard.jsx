@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useLocalStorage } from '../hooks/useLocalStorage';
 import HeroSection from '../components/dashboard/HeroSection';
 import CountdownCard from '../components/dashboard/CountdownCard';
 import MissionCard from '../components/dashboard/MissionCard';
@@ -21,12 +21,14 @@ const initialTasks = [
 ];
 
 const Dashboard = () => {
-  const [tasks, setTasks] = useState(initialTasks);
+  const [tasks, setTasks] = useLocalStorage('dashboardTasks', initialTasks);
 
   const toggleTask = (id) => {
-    setTasks(tasks.map(task => 
-      task.id === id ? { ...task, completed: !task.completed } : task
-    ));
+    setTasks(prevTasks =>
+      prevTasks.map(task =>
+        task.id === id ? { ...task, completed: !task.completed } : task
+      )
+    );
   };
 
   return (

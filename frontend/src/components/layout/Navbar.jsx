@@ -1,4 +1,3 @@
-import React from 'react';
 import { FiSearch, FiBell, FiSettings } from 'react-icons/fi';
 import { motion } from 'framer-motion';
 import { NavLink, Link } from 'react-router-dom';
@@ -21,7 +20,7 @@ const Navbar = () => {
         <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-mentorBlue-600 to-mentorBlue-500 flex items-center justify-center text-white font-bold text-xl">
           M
         </div>
-        <span className="font-semibold text-xl text-slate-800 tracking-tight">MentorX</span>
+        <span className="font-semibold text-xl text-slate-800 dark:text-slate-100 tracking-tight">MentorX</span>
       </Link>
       
       <div className="flex gap-1 md:gap-6 items-center overflow-x-auto w-full md:w-auto no-scrollbar pb-1 md:pb-0">
@@ -32,8 +31,8 @@ const Navbar = () => {
             className={({ isActive }) => 
               `px-3 py-1.5 rounded-full text-sm font-medium transition-all ${
                 isActive 
-                  ? 'bg-mentorBlue-50 text-mentorBlue-600 shadow-sm' 
-                  : 'text-slate-500 hover:text-slate-800 hover:bg-slate-50'
+                  ? 'bg-mentorBlue-50 dark:bg-mentorBlue-900/40 text-mentorBlue-600 dark:text-mentorBlue-400 shadow-sm' 
+                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60'
               }`
             }
           >
@@ -42,16 +41,16 @@ const Navbar = () => {
         ))}
       </div>
 
-      <div className="hidden lg:flex items-center bg-slate-100/80 px-4 py-2 rounded-full border border-slate-200/50 w-64 shrink-0">
+      <div className="hidden lg:flex items-center bg-slate-100/80 dark:bg-slate-800/70 px-4 py-2 rounded-full border border-slate-200/50 dark:border-slate-700/60 w-64 shrink-0">
         <FiSearch className="text-slate-400 mr-2" />
         <input 
           type="text" 
           placeholder="Search..." 
-          className="bg-transparent border-none outline-none text-sm text-slate-600 w-full placeholder-slate-400"
+          className="bg-transparent border-none outline-none text-sm text-slate-600 dark:text-slate-200 w-full placeholder-slate-400 dark:placeholder-slate-500"
         />
       </div>
 
-      <div className="flex items-center gap-4 text-slate-500 shrink-0 ml-auto md:ml-0">
+      <div className="flex items-center gap-4 text-slate-500 dark:text-slate-400 shrink-0 ml-auto md:ml-0">
         <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="hover:text-mentorBlue-600 transition-colors">
           <FiBell size={20} />
         </motion.button>

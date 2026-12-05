@@ -29,12 +29,12 @@ Reconstructed brownfield roadmap preserving MentorX's historical development fro
 - [x] **Phase 5.12: Adaptive Weekly Strategy** (`phase-5.12-adaptive-weekly-strategy`: `2f14b0e`) — COMPLETE *(NEEDS VERIFICATION)*
 - [x] **Phase 5.13: Adaptive Practice Recommendations** (`phase-5.13-adaptive-practice-recommendations`: `e560b4e`, `5ad99c4`, `0155a6a`) — COMPLETE *(NEEDS VERIFICATION)*
 - [x] **Phase 5.14: AI Study Planner** (`phase-5.14-ai-study-planner`: `c478cec`) — COMPLETE *(NEEDS VERIFICATION with live Groq API)*
-- [~] **Phase 5.15: Smart Practice Intelligence** (`phase-5.15-smart-practice-intelligence`, uncommitted) — PARTIALLY COMPLETE *(implemented in working tree; uncommitted and NEEDS VERIFICATION)*
+- [x] **Phase 5.15: Smart Practice Intelligence** (`phase-5.15-smart-practice-intelligence`, `d8a541f`) — COMPLETE *(committed and Jest-tested)*
 
 ### Stabilization & Pre-Deployment Phases
 
 - [x] **Phase 5.16: AI Backend Stabilization** (INSERTED) — COMPLETE *(API, Vite build, and all 9 Chrome UAT checks passed 2026-12-05; pre-existing ESLint issues preserved for Phase 5.17)*.
-- [ ] **Phase 5.17: Frontend Lint, Dark Mode & Dashboard State Cleanup** — Fix 30 ESLint errors, add Tailwind v4 `@custom-variant dark`, fix dark-mode styling, replace hardcoded Dashboard placeholders.
+- [x] **Phase 5.17: Frontend Lint, Dark Mode & Dashboard State Cleanup** — COMPLETE *(0 lint errors/warnings, 32/32 Jest tests pass, Vite build passes; live Chrome visual check pending)*.
 - [ ] **Phase 6: Firebase Auth & Firestore Merge + Backend Security** — Merge/reconcile `phase-4-firebase` with `phase-5.x`, sync AI/practice data to Firestore, add Firebase token verification, rate limiting, and restricted CORS on backend.
 - [ ] **Phase 7: Testing, Build Verification & Deployment Prep** — Add backend/frontend tests, verify `vite build`, configure deployment env vars.
 
@@ -65,8 +65,8 @@ Plans:
 | 4. Firebase Auth & Firestore | - | Partially Complete | Isolated on `phase-4-firebase` (unmerged) |
 | 5–5.5. Backend & Text AI Cards | - | Partially Complete | Affected by forced `json_object` bug |
 | 5.6–5.14. JSON AI Features | - | Complete (Unverified) | Needs live Groq API verification |
-| 5.15. Smart Practice Intelligence | - | Partially Complete | Uncommitted in working tree |
-| 5.16. AI Backend Stabilization | 1/1 | Complete | 2026-12-05 |
-| 5.17. Frontend Lint & Dark Mode | 0/TBD | Not started | Deferred until after 5.16 |
+| 5.15. Smart Practice Intelligence | - | Complete | `d8a541f` |
+| 5.16. AI Backend Stabilization | 1/1 | Complete | 2026-12-05 (`bf8b839`) |
+| 5.17. Frontend Lint & Dark Mode | 1/1 | Complete | 2026-12-05 |
 | 6. Firebase Merge & Security | 0/TBD | Not started | Deferred until after 5.17 |
 | 7. Testing & Deployment | 0/TBD | Not started | Final pre-deploy phase |

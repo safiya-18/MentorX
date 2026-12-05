@@ -1,4 +1,3 @@
-import React from 'react';
 import RichNotesCard from '../components/notes/RichNotesCard';
 
 const Notes = () => {

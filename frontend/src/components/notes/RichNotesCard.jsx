@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiPlus, FiTrash2, FiSearch, FiFileText } from 'react-icons/fi';
 import ReactMarkdown from 'react-markdown';

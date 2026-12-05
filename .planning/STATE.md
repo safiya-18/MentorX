@@ -3,9 +3,9 @@ gsd_state_version: '1.0'
 status: ready
 progress:
   total_phases: 4
-  completed_phases: 1
-  total_plans: 1
-  completed_plans: 1
+  completed_phases: 2
+  total_plans: 2
+  completed_plans: 2
   percent: 100
 ---
 
@@ -16,14 +16,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-05)
 
 **Core value:** Remove planning friction for GATE aspirants by turning real study sessions and practice history into reliable, actionable AI-guided next steps.
-**Current focus:** Phase 5.16 complete — ready to plan Phase 5.17 (Frontend Lint, Dark Mode & Dashboard State Cleanup)
+**Current focus:** Phase 5.17 complete — ready to review/commit Phase 5.17 and plan Phase 6 (Firebase Auth & Firestore Merge + Backend Security)
 
 ## Current Position
 
-Phase: 5.16 of 7 (AI Backend Stabilization — COMPLETE)
-Plan: 1 of 1 in Phase 5.16 complete
-Status: Phase 5.16 verified and complete (all 9 Chrome UAT, backend API, and Vite build checks passed)
-Last activity: 2026-12-05 — Completed Phase 5.16 verification (05.16-UAT.md, 05.16-VERIFICATION.md)
+Phase: 5.17 of 7 (Frontend Lint, Dark Mode & Dashboard State Cleanup — COMPLETE)
+Plan: 1 of 1 in Phase 5.17 complete
+Status: Phase 5.17 verified and complete (32/32 Jest tests, Vite build, and 0-error/0-warning ESLint pass; live Chrome visual check not run)
+Last activity: 2026-12-05 — Completed Phase 5.17 (05.17-01-SUMMARY.md, 05.17-VERIFICATION.md)
 
 ## Accumulated Context
 
@@ -34,15 +34,14 @@ Last activity: 2026-12-05 — Completed Phase 5.16 verification (05.16-UAT.md, 0
 
 ### Pending Todos
 
-- Commit/verify uncommitted Phase 5.15 files (`Practice.jsx`, `SmartPracticePanel.jsx`, `PostSessionFeedback.jsx`, `practiceIntelligence.js`) when user is ready.
+None yet.
 
 ### Blockers/Concerns
 
 - `phase-4-firebase` (`18032b2`) is unmerged and will require careful reconciliation in Phase 6.
-- `frontend` ESLint currently fails with 30 errors and 1 warning (addressed in Phase 5.17).
 
 ## Session Continuity
 
-Last session: 2026-12-05 21:56
-Stopped at: Phase 5.16 complete and verified (`05.16-UAT.md`, `05.16-VERIFICATION.md`); Phase 5.15 remains uncommitted for separate review; next up is Phase 5.17.
+Last session: 2026-12-05 22:58
+Stopped at: Phase 5.17 complete and verified (`05.17-01-SUMMARY.md`, `05.17-VERIFICATION.md`); uncommitted changes ready for user review before committing and moving to Phase 6.
 Resume file: .planning/ROADMAP.md

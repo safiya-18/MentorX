@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { FiTrendingUp } from 'react-icons/fi';
 
@@ -15,16 +14,16 @@ const WeeklyProgressCard = ({ tasks }) => {
       className="glass-card p-6 h-full flex flex-col"
     >
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-lg font-semibold text-slate-800 flex items-center gap-2">
+        <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
           <FiTrendingUp className="text-mentorBlue-500" /> Weekly Progress
         </h2>
-        <span className="text-2xl font-bold text-mentorBlue-600">
+        <span className="text-2xl font-bold text-mentorBlue-600 dark:text-mentorBlue-400">
           {progressPercentage}%
         </span>
       </div>
 
       <div className="flex-grow flex flex-col justify-center gap-4">
-        <div className="w-full h-4 bg-slate-100 rounded-full overflow-hidden">
+        <div className="w-full h-4 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
           <motion.div 
             className="h-full bg-gradient-to-r from-mentorBlue-400 to-mentorBlue-600 rounded-full"
             initial={{ width: 0 }}
@@ -33,7 +32,7 @@ const WeeklyProgressCard = ({ tasks }) => {
           />
         </div>
         
-        <p className="text-sm text-slate-500 text-center">
+        <p className="text-sm text-slate-500 dark:text-slate-400 text-center">
           {completedTasks} out of {totalTasks} tasks completed this week.
           {progressPercentage === 100 ? ' Great job!' : ' Keep going!'}
         </p>

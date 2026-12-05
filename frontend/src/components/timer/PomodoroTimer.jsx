@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { FiPlay, FiPause, FiRefreshCw, FiCoffee, FiMonitor } from 'react-icons/fi';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
@@ -26,25 +26,11 @@ const PomodoroTimer = () => {
     setTimerState({ timeLeft, mode, isActive });
   }, [timeLeft, mode, isActive, setTimerState]);
 
-  useEffect(() => {
-    let interval = null;
-    if (isActive && timeLeft > 0) {
-      interval = setInterval(() => {
-        setTimeLeft((prev) => prev - 1);
-      }, 1000);
-    } else if (isActive && timeLeft === 0) {
-      clearInterval(interval);
-      setIsActive(false);
-      handleComplete();
-    }
-    return () => clearInterval(interval);
-  }, [isActive, timeLeft]);
-
-  const handleComplete = () => {
+  const handleComplete = useCallback(() => {
     if (audioRef.current) {
       audioRef.current.play().catch(e => console.log('Audio play failed:', e));
     }
-    
+
     if (mode === 'focus') {
       toast.success("Focus session complete! Time for a break.", { icon: '🎯' });
       setMode('break');
@@ -54,7 +40,25 @@ const PomodoroTimer = () => {
       setMode('focus');
       setTimeLeft(FOCUS_TIME);
     }
-  };
+  }, [mode]);
+
+  useEffect(() => {
+    if (!isActive) return;
+
+    if (timeLeft <= 0) {
+      const completeId = setTimeout(() => {
+        setIsActive(false);
+        handleComplete();
+      }, 0);
+      return () => clearTimeout(completeId);
+    }
+
+    const tickId = setTimeout(() => {
+      setTimeLeft((prev) => prev - 1);
+    }, 1000);
+
+    return () => clearTimeout(tickId);
+  }, [isActive, timeLeft, handleComplete]);
 
   const toggleTimer = () => setIsActive(!isActive);
 
@@ -88,13 +92,13 @@ const PomodoroTimer = () => {
       <div className="flex gap-4 mb-4">
         <button 
           onClick={() => { setMode('focus'); setTimeLeft(FOCUS_TIME); setIsActive(false); }}
-          className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors flex items-center gap-2 ${mode === 'focus' ? 'bg-mentorBlue-500 text-white' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}`}
+          className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors flex items-center gap-2 ${mode === 'focus' ? 'bg-mentorBlue-500 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'}`}
         >
           <FiMonitor /> Focus
         </button>
         <button 
           onClick={() => { setMode('break'); setTimeLeft(BREAK_TIME); setIsActive(false); }}
-          className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors flex items-center gap-2 ${mode === 'break' ? 'bg-orange-500 text-white' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}`}
+          className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors flex items-center gap-2 ${mode === 'break' ? 'bg-orange-500 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'}`}
         >
           <FiCoffee /> Break
         </button>
@@ -109,7 +113,7 @@ const PomodoroTimer = () => {
             stroke="currentColor"
             strokeWidth="8"
             fill="transparent"
-            className="text-slate-100"
+            className="text-slate-100 dark:text-slate-800"
           />
           <motion.circle
             cx="80"
@@ -126,7 +130,7 @@ const PomodoroTimer = () => {
           />
         </svg>
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="text-4xl font-bold text-slate-800 tracking-tight">
+          <span className="text-4xl font-bold text-slate-800 dark:text-slate-100 tracking-tight">
             {formatTime(timeLeft)}
           </span>
         </div>
@@ -141,7 +145,7 @@ const PomodoroTimer = () => {
         </button>
         <button 
           onClick={resetTimer}
-          className="w-12 h-12 rounded-full flex items-center justify-center bg-white text-slate-500 border border-slate-200 shadow-sm transition-transform hover:scale-105 hover:text-slate-700"
+          className="w-12 h-12 rounded-full flex items-center justify-center bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shadow-sm transition-transform hover:scale-105 hover:text-slate-700 dark:hover:text-white"
         >
           <FiRefreshCw size={22} />
         </button>

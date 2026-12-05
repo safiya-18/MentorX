@@ -10,6 +10,8 @@ if (!global.TextDecoder) {
 
 window.scrollTo = jest.fn();
 
+HTMLMediaElement.prototype.play = jest.fn().mockResolvedValue(undefined);
+
 if (!Element.prototype.scrollIntoView) {
   Element.prototype.scrollIntoView = jest.fn();
 }
