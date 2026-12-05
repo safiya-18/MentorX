@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { FiRefreshCw, FiBook, FiCode, FiAlertTriangle, FiCheckCircle, FiEdit3 } from 'react-icons/fi';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { useSearchParams } from 'react-router-dom';
+import { parseApiError } from '../utils/parseApiError';
 
 const Revision = () => {
   const [searchParams] = useSearchParams();
@@ -122,11 +123,11 @@ Rules:
       const response = await fetch(`${apiUrl}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: promptText })
+        body: JSON.stringify({ message: promptText, responseFormat: 'json' })
       });
 
       if (!response.ok) {
-        throw new Error('API Response not ok');
+        throw new Error(await parseApiError(response, 'API Response not ok'));
       }
 
       const data = await response.json();

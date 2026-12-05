@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { FiRefreshCw, FiCalendar, FiClock, FiTarget, FiAlertCircle, FiCheckSquare } from 'react-icons/fi';
 import { useLocalStorage } from '../hooks/useLocalStorage';
+import { parseApiError } from '../utils/parseApiError';
 
 const Strategy = () => {
   const [weeklyStrategy, setWeeklyStrategy] = useLocalStorage('weeklyStrategy', null);
@@ -129,11 +130,11 @@ Do NOT wrap the response in \`\`\`json blocks. Return raw JSON.`;
       const response = await fetch(`${apiUrl}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: promptText })
+        body: JSON.stringify({ message: promptText, responseFormat: 'json' })
       });
 
       if (!response.ok) {
-        throw new Error('API Response not ok');
+        throw new Error(await parseApiError(response, 'API Response not ok'));
       }
 
       const data = await response.json();

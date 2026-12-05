@@ -21,6 +21,7 @@ import {
   computePostSessionFeedback,
   loadPracticeHistory,
 } from '../utils/practiceIntelligence';
+import { parseApiError } from '../utils/parseApiError';
 
 const Practice = () => {
   const [sessionState, setSessionState] = useLocalStorage('practiceSession', {
@@ -188,11 +189,11 @@ Rules:
       const response = await fetch(`${apiUrl}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: promptText })
+        body: JSON.stringify({ message: promptText, responseFormat: 'json' })
       });
 
       if (!response.ok) {
-        throw new Error('API Response not ok');
+        throw new Error(await parseApiError(response, 'API Response not ok'));
       }
 
       const data = await response.json();

@@ -26,14 +26,25 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'MentorX AI Backend is running securely.' });
 });
 
+const parsedMaxPromptChars = Number(process.env.MAX_PROMPT_CHARS);
+const MAX_MESSAGE_LENGTH =
+  Number.isFinite(parsedMaxPromptChars) && parsedMaxPromptChars > 0
+    ? Math.floor(parsedMaxPromptChars)
+    : 8000;
+
 // Chat Endpoint
 app.post('/api/chat', async (req, res) => {
   try {
-    const { message } = req.body;
+    const { message, responseFormat = 'text' } = req.body || {};
 
     // Validation: Missing message
     if (!message || typeof message !== 'string' || message.trim() === '') {
       return res.status(400).json({ error: 'Message is required and must be a non-empty string.' });
+    }
+
+    // Validation: responseFormat
+    if (responseFormat !== 'text' && responseFormat !== 'json') {
+      return res.status(400).json({ error: "Invalid responseFormat. Expected 'text' or 'json'." });
     }
 
     // Validation: Missing API Key
@@ -41,18 +52,31 @@ app.post('/api/chat', async (req, res) => {
       return res.status(500).json({ error: 'Groq API is not configured on the server.' });
     }
 
-    // Validation: Request limit (basic length check for now)
-    if (message.length > 2000) {
-      return res.status(400).json({ error: 'Message exceeds the maximum allowed length of 2000 characters.' });
+    // Validation: Request limit (supports structured prompts with history while bounding payload)
+    if (message.length > MAX_MESSAGE_LENGTH) {
+      return res.status(400).json({ error: `Message exceeds the maximum allowed length of ${MAX_MESSAGE_LENGTH} characters.` });
+    }
+
+    // Build Groq completion options (force JSON only when explicitly requested)
+    const completionOptions = {
+      messages: [{ role: 'user', content: message }],
+      model: GROQ_MODEL,
+      max_tokens: 4096,
+    };
+
+    if (responseFormat === 'json') {
+      completionOptions.response_format = { type: 'json_object' };
     }
 
     // Call Groq API
-    const chatCompletion = await groqClient.chat.completions.create({
-      messages: [{ role: 'user', content: message }],
-      model: GROQ_MODEL,
-    });
+    const chatCompletion = await groqClient.chat.completions.create(completionOptions);
 
-    const reply = chatCompletion.choices[0]?.message?.content || 'No response generated.';
+    const rawContent = chatCompletion.choices[0]?.message?.content;
+    if (responseFormat === 'json' && (!rawContent || !rawContent.trim())) {
+      return res.status(502).json({ error: 'AI service returned an empty JSON response. Please try again.' });
+    }
+
+    const reply = rawContent || 'No response generated.';
     
     res.json({ reply });
   } catch (error) {
@@ -64,6 +88,10 @@ app.post('/api/chat', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`MentorX AI Backend running on http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`MentorX AI Backend running on http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;

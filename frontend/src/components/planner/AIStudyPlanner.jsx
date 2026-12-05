@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { FiRefreshCw, FiCalendar, FiClock, FiTarget, FiAlertCircle, FiBookOpen, FiActivity } from 'react-icons/fi';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
 import toast from 'react-hot-toast';
+import { parseApiError } from '../../utils/parseApiError';
 
 const AIStudyPlanner = () => {
   const [studyPlan, setStudyPlan] = useLocalStorage('aiStudyPlan', null);
@@ -104,11 +105,11 @@ Return raw JSON only. Do not invent student statistics. Use the provided data to
       const response = await fetch(`${apiUrl}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: promptText })
+        body: JSON.stringify({ message: promptText, responseFormat: 'json' })
       });
 
       if (!response.ok) {
-        throw new Error('Network response was not ok');
+        throw new Error(await parseApiError(response, 'Network response was not ok'));
       }
 
       const data = await response.json();
