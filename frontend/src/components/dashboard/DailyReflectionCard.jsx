@@ -1,16 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FiEdit3 } from 'react-icons/fi';
 
 const DailyReflectionCard = () => {
-  const [reflection, setReflection] = useState("");
-
-  useEffect(() => {
-    const savedReflection = localStorage.getItem('dailyReflection');
-    if (savedReflection) {
-      setReflection(savedReflection);
-    }
-  }, []);
+  const [reflection, setReflection] = useState(() => localStorage.getItem('dailyReflection') || '');
 
   const handleChange = (e) => {
     const val = e.target.value;
@@ -27,7 +20,7 @@ const DailyReflectionCard = () => {
     >
       <div className="flex items-center gap-2 mb-4">
         <FiEdit3 className="text-mentorBlue-500" size={20} />
-        <h2 className="text-lg font-semibold text-slate-800">Today's Reflection</h2>
+        <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100">Today's Reflection</h2>
       </div>
       
       <div className="flex-grow">
@@ -35,7 +28,7 @@ const DailyReflectionCard = () => {
           value={reflection}
           onChange={handleChange}
           placeholder="What did you learn today?"
-          className="w-full h-full min-h-[120px] p-4 bg-slate-50/50 border border-slate-200 rounded-xl resize-none focus:outline-none focus:ring-2 focus:ring-mentorBlue-300 focus:border-transparent text-slate-700 text-sm transition-all"
+          className="w-full h-full min-h-[120px] p-4 bg-slate-50/50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl resize-none focus:outline-none focus:ring-2 focus:ring-mentorBlue-300 focus:border-transparent text-slate-700 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 text-sm transition-all"
         ></textarea>
       </div>
     </motion.div>

@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { FiClock, FiTarget, FiCheckCircle, FiTrendingUp } from 'react-icons/fi';
 
@@ -21,13 +20,13 @@ const AnalyticsCards = () => {
           className="glass-card p-6 flex flex-col justify-between"
         >
           <div className="flex justify-between items-start mb-4">
-            <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${stat.bg} ${stat.color}`}>
+            <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${stat.bg} dark:bg-slate-800 ${stat.color}`}>
               <stat.icon size={24} />
             </div>
           </div>
           <div>
-            <h3 className="text-3xl font-bold text-slate-800">{stat.value}</h3>
-            <p className="text-sm font-medium text-slate-500">{stat.label}</p>
+            <h3 className="text-3xl font-bold text-slate-800 dark:text-slate-100">{stat.value}</h3>
+            <p className="text-sm font-medium text-slate-500 dark:text-slate-400">{stat.label}</p>
           </div>
         </motion.div>
       ))}

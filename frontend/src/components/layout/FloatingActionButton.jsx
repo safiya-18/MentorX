@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiPlus, FiCheckSquare, FiBookOpen, FiClock, FiFileText } from 'react-icons/fi';
 import { useNavigate } from 'react-router-dom';
@@ -39,7 +39,7 @@ const FloatingActionButton = () => {
                 }}
                 className="flex items-center gap-3 group"
               >
-                <span className="glass-card px-3 py-1.5 text-sm font-medium text-slate-700 shadow-md group-hover:scale-105 transition-transform">
+                <span className="glass-card px-3 py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 shadow-md group-hover:scale-105 transition-transform">
                   {action.label}
                 </span>
                 <div className={`w-12 h-12 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform ${action.color}`}>

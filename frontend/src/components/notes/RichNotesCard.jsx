@@ -1,12 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiPlus, FiTrash2, FiSearch, FiFileText } from 'react-icons/fi';
 import ReactMarkdown from 'react-markdown';
-import { useLocalStorage } from '../../hooks/useLocalStorage';
+import { useFirestoreSingleton } from '../../hooks/useFirestoreSingleton';
 import toast from 'react-hot-toast';
 
 const RichNotesCard = () => {
-  const [notes, setNotes] = useLocalStorage('mentorxNotes', [
+  const [notes, setNotes] = useFirestoreSingleton('mentorxNotes', 'mentorxNotes', [
     { id: 1, title: 'Welcome to MentorX Notes', content: '# Welcome\nHere you can write your study notes using **Markdown**.\n\n- Support for lists\n- *Italics*\n- `code blocks`', date: new Date().toISOString() }
   ]);
   const [activeNoteId, setActiveNoteId] = useState(notes[0]?.id || null);

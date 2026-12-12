@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { FiBookOpen } from 'react-icons/fi';
 
@@ -19,7 +18,7 @@ const SubjectProgressCard = () => {
     >
       <div className="flex items-center gap-2 mb-6">
         <FiBookOpen className="text-mentorBlue-500" size={20} />
-        <h2 className="text-lg font-semibold text-slate-800">Subject Progress</h2>
+        <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100">Subject Progress</h2>
       </div>
 
       <div className="flex-grow space-y-4">
@@ -28,12 +27,12 @@ const SubjectProgressCard = () => {
           return (
             <div key={index} className="space-y-1.5">
               <div className="flex justify-between items-center text-sm">
-                <span className="font-medium text-slate-700">{subject.name}</span>
-                <span className="text-slate-500 font-medium">
+                <span className="font-medium text-slate-700 dark:text-slate-200">{subject.name}</span>
+                <span className="text-slate-500 dark:text-slate-400 font-medium">
                   {subject.topicsCompleted}/{subject.totalTopics} ({percentage}%)
                 </span>
               </div>
-              <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div className="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                 <motion.div 
                   initial={{ width: 0 }}
                   animate={{ width: `${percentage}%` }}

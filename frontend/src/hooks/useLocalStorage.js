@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 
 export function useLocalStorage(key, initialValue) {
   // Get from local storage then parse stored json or return initialValue
@@ -31,11 +31,6 @@ export function useLocalStorage(key, initialValue) {
       return valueToStore;
     });
   }, [key]);
-
-  useEffect(() => {
-    setStoredValue(readValue());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   return [storedValue, setValue];
 }

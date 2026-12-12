@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { FiCheckCircle, FiClock, FiList, FiTrendingUp } from 'react-icons/fi';
 
@@ -41,12 +40,12 @@ const StatisticsSection = ({ tasks }) => {
           variants={itemVariants}
           className="glass-card p-5 flex items-center gap-4 hover:shadow-md transition-shadow"
         >
-          <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${stat.bg} ${stat.color}`}>
+          <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${stat.bg} dark:bg-slate-800 ${stat.color}`}>
             <stat.icon size={24} />
           </div>
           <div>
-            <h3 className="text-2xl font-bold text-slate-800">{stat.value}</h3>
-            <p className="text-sm font-medium text-slate-500">{stat.label}</p>
+            <h3 className="text-2xl font-bold text-slate-800 dark:text-slate-100">{stat.value}</h3>
+            <p className="text-sm font-medium text-slate-500 dark:text-slate-400">{stat.label}</p>
           </div>
         </motion.div>
       ))}
