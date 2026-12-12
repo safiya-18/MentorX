@@ -13,7 +13,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { FiRefreshCw, FiCheckCircle, FiXCircle, FiBookOpen, FiAlertCircle, FiTarget } from 'react-icons/fi';
 import ReactMarkdown from 'react-markdown';
-import { useLocalStorage } from '../hooks/useLocalStorage';
+import { useFirestoreSingleton } from '../hooks/useFirestoreSingleton';
 import SmartPracticePanel from '../components/practice/SmartPracticePanel';
 import PostSessionFeedback from '../components/practice/PostSessionFeedback';
 import {
@@ -21,15 +21,15 @@ import {
   computePostSessionFeedback,
   loadPracticeHistory,
 } from '../utils/practiceIntelligence';
-import { parseApiError } from '../utils/parseApiError';
+import { requestAIChat } from '../services/aiClient';
 
 const Practice = () => {
-  const [sessionState, setSessionState] = useLocalStorage('practiceSession', {
+  const [sessionState, setSessionState] = useFirestoreSingleton('practiceSession', 'practiceSession', {
     score: 0,
     totalAttempted: 0,
   });
   // eslint-disable-next-line no-unused-vars
-  const [practiceHistory, setPracticeHistory] = useLocalStorage('practiceHistory', []);
+  const [practiceHistory, setPracticeHistory] = useFirestoreSingleton('practiceHistory', 'practiceHistory', []);
 
   const [availableTopics, setAvailableTopics] = useState(['General GATE Practice']);
   const [selectedTopic, setSelectedTopic] = useState('General GATE Practice');
@@ -185,22 +185,14 @@ Rules:
 - correctIndex must be an integer between 0 and 3.
 - Do NOT wrap in \`\`\`json blocks, just return the raw JSON object.`;
 
-      const apiUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
-      const response = await fetch(`${apiUrl}/api/chat`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: promptText, responseFormat: 'json' })
+      const reply = await requestAIChat({
+        message: promptText,
+        responseFormat: 'json',
+        fallbackError: 'API Response not ok',
       });
 
-      if (!response.ok) {
-        throw new Error(await parseApiError(response, 'API Response not ok'));
-      }
-
-      const data = await response.json();
-      if (data.error) throw new Error(data.error);
-
       // Clean response if it contains markdown JSON fences
-      let rawJson = data.reply.trim();
+      let rawJson = reply.trim();
       if (rawJson.startsWith('```json')) {
         rawJson = rawJson.replace(/^```json/, '').replace(/```$/, '').trim();
       } else if (rawJson.startsWith('```')) {

@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FiSend, FiTrash2, FiMessageSquare, FiCpu, FiAlertCircle } from 'react-icons/fi';
 import ReactMarkdown from 'react-markdown';
 import toast from 'react-hot-toast';
+import { requestAIChat } from '../services/aiClient';
 
 const Mentor = () => {
   const [messages, setMessages] = useState([]);
@@ -29,24 +30,12 @@ const Mentor = () => {
     setError(null);
 
     try {
-      const apiUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
-      const response = await fetch(`${apiUrl}/api/chat`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: userMessage.content })
+      const reply = await requestAIChat({
+        message: userMessage.content,
+        fallbackError: 'Failed to communicate with AI Mentor.',
       });
 
-      if (!response.ok) {
-        throw new Error('Failed to communicate with AI Mentor.');
-      }
-
-      const data = await response.json();
-      
-      if (data.error) {
-         throw new Error(data.error);
-      }
-
-      const aiMessage = { role: 'ai', content: data.reply };
+      const aiMessage = { role: 'ai', content: reply };
       setMessages(prev => [...prev, aiMessage]);
     } catch (err) {
       console.error(err);

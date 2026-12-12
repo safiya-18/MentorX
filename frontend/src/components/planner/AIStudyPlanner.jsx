@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FiRefreshCw, FiCalendar, FiClock, FiTarget, FiAlertCircle, FiBookOpen, FiActivity } from 'react-icons/fi';
-import { useLocalStorage } from '../../hooks/useLocalStorage';
+import { useFirestoreSingleton } from '../../hooks/useFirestoreSingleton';
 import toast from 'react-hot-toast';
-import { parseApiError } from '../../utils/parseApiError';
+import { requestAIChat } from '../../services/aiClient';
 
 const AIStudyPlanner = () => {
-  const [studyPlan, setStudyPlan] = useLocalStorage('aiStudyPlan', null);
+  const [studyPlan, setStudyPlan] = useFirestoreSingleton('aiStudyPlan', 'aiStudyPlan', null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
 
@@ -101,21 +101,13 @@ You MUST return ONLY valid JSON in the exact structure below, with no markdown f
 
 Return raw JSON only. Do not invent student statistics. Use the provided data to make realistic recommendations.`;
 
-      const apiUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
-      const response = await fetch(`${apiUrl}/api/chat`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: promptText, responseFormat: 'json' })
+      const reply = await requestAIChat({
+        message: promptText,
+        responseFormat: 'json',
+        fallbackError: 'Network response was not ok',
       });
 
-      if (!response.ok) {
-        throw new Error(await parseApiError(response, 'Network response was not ok'));
-      }
-
-      const data = await response.json();
-      if (data.error) throw new Error(data.error);
-
-      let rawJson = data.reply.trim();
+      let rawJson = reply.trim();
       if (rawJson.startsWith('```json')) {
         rawJson = rawJson.replace(/^```json/, '').replace(/```$/, '').trim();
       } else if (rawJson.startsWith('```')) {

@@ -1,8 +1,23 @@
-import { FiSearch, FiBell, FiSettings } from 'react-icons/fi';
+import { FiSearch, FiBell, FiSettings, FiLogOut } from 'react-icons/fi';
 import { motion } from 'framer-motion';
-import { NavLink, Link } from 'react-router-dom';
+import { NavLink, Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../../hooks/useAuth';
+import { logoutUser } from '../../services/authService';
+import toast from 'react-hot-toast';
 
 const Navbar = () => {
+  const { currentUser } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    const { error } = await logoutUser();
+    if (error) {
+      toast.error(error);
+    } else {
+      toast.success('Logged out');
+      navigate('/login');
+    }
+  };
   const navItems = [
     { name: 'Dashboard', path: '/' },
     { name: 'Planner', path: '/planner' },
@@ -59,13 +74,25 @@ const Navbar = () => {
             <FiSettings size={20} />
           </motion.button>
         </Link>
-        <div className="w-9 h-9 rounded-full overflow-hidden border-2 border-white shadow-sm cursor-pointer hover:border-mentorBlue-100 transition-colors">
+        <div className="w-9 h-9 rounded-full overflow-hidden border-2 border-white dark:border-slate-700 shadow-sm cursor-pointer hover:border-mentorBlue-100 transition-colors" title={currentUser?.email || 'Profile'}>
           <img 
-            src="https://api.dicebear.com/7.x/notionists/svg?seed=Safiya&backgroundColor=e0f2fe" 
+            src={`https://api.dicebear.com/7.x/notionists/svg?seed=${encodeURIComponent(currentUser?.email || 'MentorX')}&backgroundColor=e0f2fe`}
             alt="Profile Avatar" 
             className="w-full h-full object-cover bg-mentorBlue-50"
           />
         </div>
+        {currentUser && (
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={handleLogout}
+            className="hover:text-rose-500 transition-colors"
+            title="Log Out"
+            aria-label="Log Out"
+          >
+            <FiLogOut size={19} />
+          </motion.button>
+        )}
       </div>
     </nav>
   );

@@ -1,4 +1,4 @@
-import { useLocalStorage } from '../hooks/useLocalStorage';
+import { useFirestoreSingleton } from '../hooks/useFirestoreSingleton';
 import HeroSection from '../components/dashboard/HeroSection';
 import CountdownCard from '../components/dashboard/CountdownCard';
 import MissionCard from '../components/dashboard/MissionCard';
@@ -21,7 +21,7 @@ const initialTasks = [
 ];
 
 const Dashboard = () => {
-  const [tasks, setTasks] = useLocalStorage('dashboardTasks', initialTasks);
+  const [tasks, setTasks] = useFirestoreSingleton('dashboardTasks', 'dashboardTasks', initialTasks);
 
   const toggleTask = (id) => {
     setTasks(prevTasks =>

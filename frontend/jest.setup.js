@@ -28,3 +28,25 @@ if (!window.matchMedia) {
     dispatchEvent: jest.fn(),
   }));
 }
+
+jest.mock('firebase/auth', () => ({
+  onAuthStateChanged: jest.fn(() => jest.fn()),
+  createUserWithEmailAndPassword: jest.fn(),
+  signInWithEmailAndPassword: jest.fn(),
+  signOut: jest.fn().mockResolvedValue(undefined),
+  signInWithPopup: jest.fn(),
+  GoogleAuthProvider: jest.fn(),
+  getAuth: jest.fn(),
+}));
+
+jest.mock('./src/config/firebase', () => ({
+  auth: {
+    currentUser: {
+      uid: 'test-uid',
+      email: 'student@example.com',
+      getIdToken: jest.fn().mockResolvedValue('mock-firebase-id-token'),
+    },
+  },
+  googleProvider: {},
+  db: {},
+}));

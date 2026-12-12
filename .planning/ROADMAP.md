@@ -35,7 +35,7 @@ Reconstructed brownfield roadmap preserving MentorX's historical development fro
 
 - [x] **Phase 5.16: AI Backend Stabilization** (INSERTED) — COMPLETE *(API, Vite build, and all 9 Chrome UAT checks passed 2026-12-05; pre-existing ESLint issues preserved for Phase 5.17)*.
 - [x] **Phase 5.17: Frontend Lint, Dark Mode & Dashboard State Cleanup** — COMPLETE *(0 lint errors/warnings, 32/32 Jest tests pass, Vite build passes; live Chrome visual check pending)*.
-- [ ] **Phase 6: Firebase Auth & Firestore Merge + Backend Security** — Merge/reconcile `phase-4-firebase` with `phase-5.x`, sync AI/practice data to Firestore, add Firebase token verification, rate limiting, and restricted CORS on backend.
+- [~] **Phase 6: Firebase Auth & Firestore Merge + Backend Security** — PARTIALLY COMPLETE (`06-01-PLAN.md`; backend 17/17, frontend 7/7 suites / 26/26 tests, lint, build, coverage, and live backend `401` checks pass; **live Chrome Firebase ID token E2E blocked** on missing `DevToolsActivePort`).
 - [ ] **Phase 7: Testing, Build Verification & Deployment Prep** — Add backend/frontend tests, verify `vite build`, configure deployment env vars.
 
 ---
@@ -68,5 +68,5 @@ Plans:
 | 5.15. Smart Practice Intelligence | - | Complete | `d8a541f` |
 | 5.16. AI Backend Stabilization | 1/1 | Complete | 2026-12-05 (`bf8b839`) |
 | 5.17. Frontend Lint & Dark Mode | 1/1 | Complete | 2026-12-05 |
-| 6. Firebase Merge & Security | 0/TBD | Not started | Deferred until after 5.17 |
+| 6. Firebase Merge & Security | 0/1 | Partially Complete | Automated tests/lint/build/live-401 pass; live Chrome E2E blocked (`DevToolsActivePort` ENOENT) |
 | 7. Testing & Deployment | 0/TBD | Not started | Final pre-deploy phase |

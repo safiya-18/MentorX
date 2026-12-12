@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiPlus, FiTrash2, FiEdit2, FiCheck } from 'react-icons/fi';
-import { useLocalStorage } from '../../hooks/useLocalStorage';
+import { useFirestoreSingleton } from '../../hooks/useFirestoreSingleton';
 import toast from 'react-hot-toast';
 
 const initialSessions = [
@@ -9,7 +9,7 @@ const initialSessions = [
 ];
 
 const StudyPlannerCard = () => {
-  const [sessions, setSessions] = useLocalStorage('studySessions', initialSessions);
+  const [sessions, setSessions] = useFirestoreSingleton('studySessions', 'studySessions', initialSessions);
   const [isAdding, setIsAdding] = useState(false);
   const [editingId, setEditingId] = useState(null);
   

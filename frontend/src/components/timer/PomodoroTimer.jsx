@@ -1,14 +1,14 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { FiPlay, FiPause, FiRefreshCw, FiCoffee, FiMonitor } from 'react-icons/fi';
-import { useLocalStorage } from '../../hooks/useLocalStorage';
+import { useFirestoreSingleton } from '../../hooks/useFirestoreSingleton';
 import toast from 'react-hot-toast';
 
 const FOCUS_TIME = 25 * 60;
 const BREAK_TIME = 5 * 60;
 
 const PomodoroTimer = () => {
-  const [timerState, setTimerState] = useLocalStorage('pomodoroState', {
+  const [timerState, setTimerState] = useFirestoreSingleton('pomodoroState', 'pomodoroState', {
     timeLeft: FOCUS_TIME,
     mode: 'focus', // 'focus' | 'break'
     isActive: false,

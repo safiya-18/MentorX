@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { FiCpu, FiRefreshCw, FiAlertCircle } from 'react-icons/fi';
 import ReactMarkdown from 'react-markdown';
 import toast from 'react-hot-toast';
+import { requestAIChat } from '../../services/aiClient';
 
 const AIRecommendationCard = ({ tasks }) => {
   const [recommendation, setRecommendation] = useState('');
@@ -54,24 +55,12 @@ Data:
       }
 
       // 4. Fetch from Backend
-      const apiUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
-      const response = await fetch(`${apiUrl}/api/chat`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: promptText })
+      const reply = await requestAIChat({
+        message: promptText,
+        fallbackError: 'Network response was not ok',
       });
 
-      if (!response.ok) {
-        throw new Error('Network response was not ok');
-      }
-
-      const data = await response.json();
-      
-      if (data.error) {
-         throw new Error(data.error);
-      }
-
-      setRecommendation(data.reply);
+      setRecommendation(reply);
       setHasFetched(true);
     } catch (err) {
       console.error('Failed to fetch AI insight:', err);

@@ -4,6 +4,7 @@ import { FiAlertTriangle, FiRefreshCw, FiAlertCircle, FiBook } from 'react-icons
 import ReactMarkdown from 'react-markdown';
 import toast from 'react-hot-toast';
 import { useNavigate } from 'react-router-dom';
+import { requestAIChat } from '../../services/aiClient';
 
 const AIWeakTopicCard = ({ tasks }) => {
   const navigate = useNavigate();
@@ -77,24 +78,12 @@ Data:
       }
 
       // 2. Fetch from Backend
-      const apiUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
-      const response = await fetch(`${apiUrl}/api/chat`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: promptText })
+      const reply = await requestAIChat({
+        message: promptText,
+        fallbackError: 'Network response was not ok',
       });
 
-      if (!response.ok) {
-        throw new Error('Network response was not ok');
-      }
-
-      const data = await response.json();
-      
-      if (data.error) {
-         throw new Error(data.error);
-      }
-
-      setAnalysis(data.reply);
+      setAnalysis(reply);
       setHasFetched(true);
     } catch (err) {
       console.error('Failed to fetch AI weak topic analysis:', err);

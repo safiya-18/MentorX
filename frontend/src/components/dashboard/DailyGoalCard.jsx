@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FiTarget, FiCheck } from 'react-icons/fi';
 import Confetti from 'react-confetti';
-import { useLocalStorage } from '../../hooks/useLocalStorage';
+import { useFirestoreSingleton } from '../../hooks/useFirestoreSingleton';
 import toast from 'react-hot-toast';
 
 const DailyGoalCard = () => {
-  const [goal, setGoal] = useLocalStorage('dailyGoal', { text: '', completed: false, date: new Date().toDateString() });
+  const [goal, setGoal] = useFirestoreSingleton('dailyGoal', 'dailyGoal', { text: '', completed: false, date: new Date().toDateString() });
   const todayStr = new Date().toDateString();
   const isTodayGoal = goal.date === todayStr;
   const activeGoal = isTodayGoal ? goal : { text: '', completed: false, date: todayStr };

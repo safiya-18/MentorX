@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { FiRefreshCw, FiCalendar, FiClock, FiTarget, FiAlertCircle, FiCheckSquare } from 'react-icons/fi';
-import { useLocalStorage } from '../hooks/useLocalStorage';
-import { parseApiError } from '../utils/parseApiError';
+import { useFirestoreSingleton } from '../hooks/useFirestoreSingleton';
+import { requestAIChat } from '../services/aiClient';
 
 const Strategy = () => {
-  const [weeklyStrategy, setWeeklyStrategy] = useLocalStorage('weeklyStrategy', null);
-  const [aiReport] = useLocalStorage('aiAnalyticsReport', null);
+  const [weeklyStrategy, setWeeklyStrategy] = useFirestoreSingleton('weeklyStrategy', 'weeklyStrategy', null);
+  const [aiReport] = useFirestoreSingleton('aiAnalyticsReport', 'aiAnalyticsReport', null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
   const [examContext, setExamContext] = useState(null);
@@ -126,21 +126,13 @@ IMPORTANT RULES:
 
 Do NOT wrap the response in \`\`\`json blocks. Return raw JSON.`;
 
-      const apiUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
-      const response = await fetch(`${apiUrl}/api/chat`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: promptText, responseFormat: 'json' })
+      const reply = await requestAIChat({
+        message: promptText,
+        responseFormat: 'json',
+        fallbackError: 'API Response not ok',
       });
 
-      if (!response.ok) {
-        throw new Error(await parseApiError(response, 'API Response not ok'));
-      }
-
-      const data = await response.json();
-      if (data.error) throw new Error(data.error);
-
-      let rawJson = data.reply.trim();
+      let rawJson = reply.trim();
       if (rawJson.startsWith('```json')) {
         rawJson = rawJson.replace(/^```json/, '').replace(/```$/, '').trim();
       } else if (rawJson.startsWith('```')) {

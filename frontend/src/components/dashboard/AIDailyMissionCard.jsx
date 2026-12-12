@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { FiTarget, FiRefreshCw, FiAlertCircle } from 'react-icons/fi';
 import ReactMarkdown from 'react-markdown';
 import toast from 'react-hot-toast';
+import { requestAIChat } from '../../services/aiClient';
 
 const AIDailyMissionCard = ({ tasks }) => {
   const [mission, setMission] = useState('');
@@ -55,24 +56,12 @@ Data:
       }
 
       // 2. Fetch from Backend
-      const apiUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
-      const response = await fetch(`${apiUrl}/api/chat`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: promptText })
+      const reply = await requestAIChat({
+        message: promptText,
+        fallbackError: 'Network response was not ok',
       });
 
-      if (!response.ok) {
-        throw new Error('Network response was not ok');
-      }
-
-      const data = await response.json();
-      
-      if (data.error) {
-         throw new Error(data.error);
-      }
-
-      setMission(data.reply);
+      setMission(reply);
       setHasFetched(true);
     } catch (err) {
       console.error('Failed to fetch AI mission:', err);

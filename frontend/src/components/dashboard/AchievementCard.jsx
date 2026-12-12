@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { FiAward } from 'react-icons/fi';
-import { useLocalStorage } from '../../hooks/useLocalStorage';
+import { useFirestoreSingleton } from '../../hooks/useFirestoreSingleton';
 
 const achievementsList = [
   { id: 'streak_7', title: '7 Day Streak', icon: '🔥', description: 'Study for 7 consecutive days' },
@@ -10,7 +10,7 @@ const achievementsList = [
 ];
 
 const AchievementCard = () => {
-  const [unlocked] = useLocalStorage('achievements', ['pomodoro_1']);
+  const [unlocked] = useFirestoreSingleton('achievements', 'achievements', ['pomodoro_1']);
 
   return (
     <motion.div 
